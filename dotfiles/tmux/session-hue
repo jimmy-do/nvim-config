@@ -23,6 +23,7 @@ hue_for() {
     *k8s*|*kube*|*gitops*|*argo*|*helm*) echo '#00d5ff' ;;  # electric blue. PROVEN to glow on the swatch sheet -- its green channel
                                                             # carries the luminance pure blue lacks. #3d9eff and #47abff both looked
                                                             # dead ("NO GLOW"); do not drift back toward true k8s brand blue.
+    supermicro*)                         echo '#00ffe1' ;;  # keep the cyan session 5 had before the rename
     *docker*|*container*)                echo '#0db7ed' ;;  # docker cyan
     *terraform*|*-tf-*|tf-*|*-tf)        echo '#b085ff' ;;  # terraform violet, brightened
     *)

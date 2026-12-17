@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Rename tmux's default numeric session names (0, 1, 2...) to "supermicro";
+# dupes get -2, -3...
+# Run from the session-created hook (with the session id) or bare to fix all.
+set -u
+rename_one() {
+  local id=$1 name path base cand n
+  name=$(tmux display -p -t "$id" '#{session_name}') || return
+  [[ $name =~ ^[0-9]+$ ]] || return 0
+  base=supermicro
+  cand=$base; n=2
+  while tmux has-session -t "=$cand" 2>/dev/null; do cand=$base-$n; ((n++)); done
+  tmux rename-session -t "$id" "$cand"
+}
+if [[ $# -gt 0 ]]; then rename_one "$1"
+else for s in $(tmux list-sessions -F '#{session_id}'); do rename_one "$s"; done; fi

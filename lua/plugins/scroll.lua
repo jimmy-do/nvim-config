@@ -1,3 +1,7 @@
+-- Master switch for every scroll animation in this file: the snacks viewport
+-- glide (j/k, u/d, gg/G) AND the trackpad/wheel glide. false = everything snaps.
+local smooth = false
+
 local function termcode(keys)
   return vim.api.nvim_replace_termcodes(keys, true, false, true)
 end
@@ -37,7 +41,7 @@ local function smooth_wheel(direction)
     state.target = state.target + direction * 2
 
     local snacks = rawget(_G, "Snacks")
-    if not (snacks and snacks.animate and snacks.animate.enabled({ buf = vim.api.nvim_get_current_buf() })) then
+    if not (smooth and snacks and snacks.animate and snacks.animate.enabled({ buf = vim.api.nvim_get_current_buf() })) then
       local delta = state.target - state.value
       state.value, state.target = 0, 0
       scroll_window(win, delta)
@@ -130,7 +134,7 @@ return {
     "folke/snacks.nvim",
     opts = function(_, opts)
       opts.scroll = vim.tbl_deep_extend("force", opts.scroll or {}, {
-        enabled = true,
+        enabled = smooth,
         animate = {
           -- step = ms per line, total = hard cap. Higher = more glide. A ~20-line
           -- half-page (u/d) now rides ~15*20=300ms instead of the old 180 cap;
